@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Controle de Gratificações</title>
   <link rel="icon" href="data:,">
@@ -12,44 +12,41 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg-main: #191b1f;
-      --bg-card: #202327;
-      --bg-input: #2a2e32;
+      --bg: #191b1f;
+      --card: #202327;
+      --input: #2a2e32;
       --border: #2e3136;
-      --text-primary: #e4e5e7;
-      --text-secondary: #8e929a;
-      --text-muted: #5e626b;
-      --accent: #eaa506;
-      --accent-hover: #d49405;
-      --font-sans: 'Inter', sans-serif;
-      --font-ubuntu: 'Ubuntu', sans-serif;
+      --t1: #e4e5e7;
+      --t2: #8e929a;
+      --t3: #5e626b;
+      --gold: #eaa506;
+      --gold-h: #d49405;
+      --sans: 'Inter', sans-serif;
+      --title: 'Ubuntu', sans-serif;
     }
 
     html, body {
-      background: var(--bg-main);
-      font-family: var(--font-sans);
+      background: var(--bg);
+      font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
-      color: var(--text-primary);
+      color: var(--t1);
     }
 
     main {
       min-height: 100vh;
-      background: var(--bg-main);
       padding: 1rem;
       display: flex;
       align-items: flex-start;
       justify-content: center;
     }
 
-    @media(min-width: 640px) {
-      main { padding: 2rem; }
-    }
+    @media(min-width:640px){ main { padding: 2rem; } }
 
-    .container {
+    .wrap {
       width: 100%;
       max-width: 1152px;
-      background: var(--bg-card);
+      background: var(--card);
       border-radius: 20px;
       border: 1px solid var(--border);
       padding: 1.5rem;
@@ -57,193 +54,178 @@
       display: flex;
       flex-direction: column;
       gap: 1.5rem;
-      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,.5);
     }
 
-    @media(min-width: 640px) {
-      .container { padding: 2rem; margin-top: 2.5rem; }
-    }
+    @media(min-width:640px){ .wrap { padding: 2rem; margin-top: 2.5rem; } }
 
-    .section-card {
+    .panel {
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 1.5rem;
-      background: transparent;
     }
 
-    .header {
+    .hdr {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: 1.25rem;
     }
 
-    @media(min-width: 640px) {
-      .header { flex-direction: row; align-items: center; }
-    }
+    @media(min-width:640px){ .hdr { flex-direction: row; align-items: center; } }
 
-    .header-bar {
+    .hdr-bar {
       display: none;
       height: 42px;
       width: 3.5px;
-      background: var(--accent);
+      background: var(--gold);
       border-radius: 9999px;
       flex-shrink: 0;
     }
 
-    @media(min-width: 640px) {
-      .header-bar { display: block; }
-    }
+    @media(min-width:640px){ .hdr-bar { display: block; } }
 
-    .header-title {
-      font-family: var(--font-ubuntu);
+    .hdr h1 {
+      font-family: var(--title);
       font-weight: 700;
       font-size: 17px;
-      color: var(--text-primary);
-      letter-spacing: 0.025em;
+      letter-spacing: .025em;
       margin-bottom: 4px;
     }
 
-    .header-subtitle {
+    .hdr p {
       font-size: 13px;
       font-weight: 500;
-      color: var(--text-secondary);
+      color: var(--t2);
     }
 
-    .form-section { padding: 1.5rem 2rem; }
+    .form-area { padding: 1.5rem 2rem; }
 
-    .form-grid {
+    .fg {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.5rem;
       align-items: end;
     }
 
-    @media(min-width: 768px) {
-      .form-grid { grid-template-columns: repeat(4, 1fr); }
-    }
+    @media(min-width:768px){ .fg { grid-template-columns: repeat(4,1fr); } }
 
-    .form-group { display: flex; flex-direction: column; }
+    .fc { display: flex; flex-direction: column; }
 
     label {
       font-size: 13px;
       font-weight: 500;
-      color: var(--text-secondary);
+      color: var(--t2);
       margin-bottom: 10px;
       display: block;
     }
 
     input[type="text"],
-    input[type="time"] {
+    input[type="time"],
+    .einp {
       width: 100%;
-      background: var(--bg-input);
+      background: var(--input);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 0 1rem;
       height: 42px;
       font-size: 14px;
-      color: var(--text-primary);
-      font-family: var(--font-sans);
+      color: var(--t1);
+      font-family: var(--sans);
       outline: none;
-      transition: border-color 0.15s;
+      transition: border-color .15s;
       color-scheme: dark;
     }
 
-    input[type="text"]::placeholder { color: var(--text-secondary); }
-    input[type="text"]:focus,
-    input[type="time"]:focus { border-color: var(--accent); }
+    input[type="text"]::placeholder, .einp::placeholder { color: var(--t2); }
+    input[type="text"]:focus, input[type="time"]:focus, .einp:focus { border-color: var(--gold); }
 
-    .dropdown-wrapper { position: relative; z-index: 50; }
+    .dd { position: relative; z-index: 50; }
 
-    .dropdown-trigger {
+    .dd-btn {
       width: 100%;
       height: 42px;
-      background: var(--bg-input);
+      background: var(--input);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 0 1rem;
       font-size: 14px;
-      color: var(--text-primary);
+      color: var(--t1);
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: border-color 0.15s;
+      transition: border-color .15s;
       user-select: none;
     }
 
-    .dropdown-trigger:hover,
-    .dropdown-trigger.open { border-color: var(--accent); }
+    .dd-btn:hover, .dd-btn.on { border-color: var(--gold); }
+    .dd-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .dropdown-trigger span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .chevron {
+    .chv {
       flex-shrink: 0;
       margin-left: 8px;
-      transition: transform 0.2s;
+      transition: transform .2s;
     }
 
-    .chevron.rotated { transform: rotate(180deg); }
+    .chv.flip { transform: rotate(180deg); }
 
-    .dropdown-menu {
+    .dd-list {
       position: absolute;
       top: calc(100% + 8px);
       left: 0;
       width: 100%;
-      background: var(--bg-input);
+      min-width: 100%;
+      background: var(--input);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 6px 0;
       z-index: 100;
-      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,.6);
       display: none;
       flex-direction: column;
     }
 
-    .dropdown-menu.open { display: flex; }
+    .dd-list.on { display: flex; }
 
-    .dropdown-item {
+    .dd-opt {
       padding: 6px 1rem;
       font-size: 14px;
-      color: var(--text-primary);
+      color: var(--t1);
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: background .15s, color .15s;
+      white-space: nowrap;
     }
 
-    .dropdown-item:hover {
-      background: rgba(234,165,6,0.1);
-      color: var(--accent);
+    .dd-opt:hover {
+      background: rgba(234,165,6,.1);
+      color: var(--gold);
     }
 
-    .btn-primary {
+    .btn-go {
       width: 100%;
       height: 42px;
-      background: var(--accent);
+      background: var(--gold);
       color: #000;
-      font-family: var(--font-ubuntu);
+      font-family: var(--title);
       font-weight: 700;
       font-size: 13px;
       border: none;
       border-radius: 10px;
       padding: 0 1.5rem;
       cursor: pointer;
-      letter-spacing: 0.08em;
+      letter-spacing: .08em;
       text-transform: uppercase;
-      transition: background 0.2s;
+      transition: background .2s;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-go:hover { background: var(--gold-h); }
 
-    .table-section { padding: 1rem 1.5rem 0.5rem; }
-
-    .table-wrapper { width: 100%; overflow: visible; }
+    .tbl-area { padding: 1rem 1.5rem .5rem; }
+    .tbl-scroll { width: 100%; overflow: visible; }
 
     table {
       width: 100%;
@@ -256,33 +238,34 @@
     thead th {
       font-weight: 500;
       font-size: 13px;
-      color: var(--text-secondary);
+      color: var(--t2);
       padding: 0 12px 16px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       white-space: nowrap;
     }
 
-    thead th.center { text-align: center; }
+    thead th.c { text-align: center; }
 
     tbody tr {
       border-bottom: 1px solid var(--border);
-      transition: background 0.15s;
+      transition: background .15s;
     }
+
     tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover { background: rgba(255,255,255,0.03); }
-    tbody tr.editing-row { background: rgba(42,46,50,0.3); }
-    tbody tr.editing-row:hover { background: rgba(42,46,50,0.3); }
+    tbody tr:hover { background: rgba(255,255,255,.03); }
+    tbody tr.erow { background: rgba(42,46,50,.3); }
+    tbody tr.erow:hover { background: rgba(42,46,50,.3); }
 
     td { padding: 14px 12px; vertical-align: middle; white-space: nowrap; }
-    td.center { text-align: center; }
+    td.c { text-align: center; }
 
-    .avatar-cell { display: flex; align-items: center; gap: 12px; }
+    .av-cell { display: flex; align-items: center; gap: 12px; }
 
-    .avatar {
+    .av {
       width: 36px;
       height: 36px;
-      background: var(--bg-input);
+      background: var(--input);
       border: 1px solid var(--border);
       border-radius: 9999px;
       overflow: hidden;
@@ -292,12 +275,11 @@
       flex-shrink: 0;
     }
 
-    .avatar img { display: block; }
+    .av img { display: block; }
+    .nick { font-size: 13px; font-weight: 600; }
+    .dim { font-size: 13px; color: var(--t2); }
 
-    .nick-text { font-size: 13px; color: var(--text-primary); font-weight: 600; }
-    .muted-text { font-size: 13px; color: var(--text-secondary); }
-
-    .timer-badge {
+    .badge {
       display: inline-block;
       min-width: 80px;
       text-align: center;
@@ -306,48 +288,48 @@
       padding: 4px 10px;
       border-radius: 6px;
       font-weight: 700;
-      background: rgba(234,165,6,0.1);
-      color: var(--accent);
-      border: 1px solid rgba(234,165,6,0.3);
+      background: rgba(234,165,6,.1);
+      color: var(--gold);
+      border: 1px solid rgba(234,165,6,.3);
     }
 
-    .actions-cell { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .act-cell { display: flex; align-items: center; justify-content: center; gap: 12px; }
 
-    .btn-gratificar {
+    .btn-g {
       font-size: 12px;
       padding: 10px 24px;
       font-weight: 700;
-      font-family: var(--font-ubuntu);
+      font-family: var(--title);
       border-radius: 8px;
       border: none;
       cursor: pointer;
-      letter-spacing: 0.08em;
+      letter-spacing: .08em;
       text-transform: uppercase;
-      transition: all 0.2s;
+      transition: all .2s;
     }
 
-    .btn-gratificar.active {
-      background: var(--accent);
+    .btn-g.ok {
+      background: var(--gold);
       color: #000;
-      box-shadow: 0 4px 14px rgba(234,165,6,0.3);
+      box-shadow: 0 4px 14px rgba(234,165,6,.3);
     }
 
-    .btn-gratificar.active:hover {
-      background: var(--accent-hover);
-      box-shadow: 0 6px 20px rgba(234,165,6,0.4);
+    .btn-g.ok:hover {
+      background: var(--gold-h);
+      box-shadow: 0 6px 20px rgba(234,165,6,.4);
       transform: translateY(-1px);
     }
 
-    .btn-gratificar.disabled {
+    .btn-g.off {
       background: #9e6f00;
-      color: rgba(0,0,0,0.6);
+      color: rgba(0,0,0,.6);
       cursor: not-allowed;
-      border: 1px solid rgba(184,128,0,0.2);
+      border: 1px solid rgba(184,128,0,.2);
     }
 
-    .icon-btn-group { display: flex; align-items: center; gap: 4px; }
+    .ib-group { display: flex; align-items: center; gap: 4px; }
 
-    .icon-btn {
+    .ib {
       background: none;
       border: 1px solid transparent;
       border-radius: 12px;
@@ -356,151 +338,76 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s;
-      color: var(--text-muted);
+      transition: all .15s;
+      color: var(--t3);
     }
 
-    .icon-btn.edit:hover {
-      color: var(--accent);
-      border-color: rgba(234,165,6,0.2);
-      background: rgba(234,165,6,0.1);
+    .ib.ie:hover {
+      color: var(--gold);
+      border-color: rgba(234,165,6,.2);
+      background: rgba(234,165,6,.1);
     }
 
-    .icon-btn.delete:hover {
+    .ib.id:hover {
       color: #f87171;
-      border-color: rgba(248,113,113,0.2);
-      background: rgba(248,113,113,0.1);
+      border-color: rgba(248,113,113,.2);
+      background: rgba(248,113,113,.1);
     }
 
-    .empty-row td {
+    .empty td {
       padding: 48px 0;
       text-align: center;
-      color: var(--text-muted);
+      color: var(--t3);
       font-size: 14px;
     }
 
-    .edit-input {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0 1rem;
-      height: 42px;
-      font-size: 14px;
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      outline: none;
-      transition: border-color 0.15s;
-      color-scheme: dark;
-    }
-    .edit-input::placeholder { color: var(--text-secondary); }
-    .edit-input:focus,
-    .edit-input:hover { border-color: var(--accent); }
+    .einp.ni { max-width: 170px; }
+    .einp.ti { max-width: 150px; display: block; margin: 0 auto; }
 
-    .edit-input.nick-input { max-width: 170px; }
-    .edit-input.time-input { max-width: 150px; display: block; margin: 0 auto; }
-
-    .edit-dropdown-wrapper {
+    .edd {
       position: relative;
       display: inline-block;
       width: 100%;
       max-width: 220px;
       text-align: left;
-    }
-
-    .edit-dropdown-trigger {
-      width: 100%;
-      height: 42px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0 1rem;
-      font-size: 14px;
-      color: var(--text-primary);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: border-color 0.15s;
-      user-select: none;
-    }
-
-    .edit-dropdown-trigger:hover,
-    .edit-dropdown-trigger.open { border-color: var(--accent); }
-
-    .edit-dropdown-trigger span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .edit-dropdown-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      min-width: 100%;
-      width: max-content;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 0;
       z-index: 200;
-      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
-      display: none;
-      flex-direction: column;
     }
 
-    .edit-dropdown-menu.open { display: flex; }
+    .eact { display: flex; align-items: center; justify-content: center; gap: 8px; }
 
-    .edit-dropdown-item {
-      padding: 6px 1rem;
-      font-size: 14px;
-      color: var(--text-primary);
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
-      white-space: nowrap;
-    }
-
-    .edit-dropdown-item:hover {
-      background: rgba(234,165,6,0.1);
-      color: var(--accent);
-    }
-
-    .edit-actions { display: flex; align-items: center; justify-content: center; gap: 8px; }
-
-    .btn-save {
-      background: var(--accent);
+    .btn-sv {
+      background: var(--gold);
       color: #000;
       border: none;
       border-radius: 8px;
       padding: 10px 18px;
-      font-family: var(--font-ubuntu);
+      font-family: var(--title);
       font-weight: 700;
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: .08em;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background .15s;
     }
 
-    .btn-save:hover { background: var(--accent-hover); }
+    .btn-sv:hover { background: var(--gold-h); }
 
-    .btn-cancel {
+    .btn-cx {
       background: none;
       border: 1px solid transparent;
       border-radius: 8px;
       padding: 8px;
       cursor: pointer;
-      color: var(--text-secondary);
+      color: var(--t2);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s;
+      transition: all .15s;
     }
 
-    .btn-cancel:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .btn-cx:hover { color: #fff; background: rgba(255,255,255,.05); }
 
-    #toast-container {
+    #toasts {
       position: fixed;
       bottom: 24px;
       right: 24px;
@@ -521,40 +428,39 @@
       padding: 12px 18px;
       font-size: 13px;
       font-weight: 500;
-      color: var(--text-primary);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      color: var(--t1);
+      box-shadow: 0 8px 30px rgba(0,0,0,.4);
       pointer-events: all;
-      animation: slideIn 0.3s ease;
+      animation: tIn .3s ease;
       min-width: 220px;
       max-width: 320px;
     }
 
-    .toast.success .toast-dot { background: #22c55e; }
-    .toast.error .toast-dot { background: #ef4444; }
-    .toast.info .toast-dot { background: #3b82f6; }
+    .toast.ok .td { background: #22c55e; }
+    .toast.err .td { background: #ef4444; }
+    .toast.inf .td { background: #3b82f6; }
 
-    .toast-dot {
+    .td {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
-    @keyframes slideIn {
+    @keyframes tIn {
       from { opacity: 0; transform: translateX(40px); }
       to { opacity: 1; transform: translateX(0); }
     }
 
-    @keyframes fadeOut {
+    @keyframes tOut {
       from { opacity: 1; transform: translateX(0); }
       to { opacity: 0; transform: translateX(40px); }
     }
 
-    .toast.hiding { animation: fadeOut 0.3s ease forwards; }
+    .toast.out { animation: tOut .3s ease forwards; }
 
-    /* fix mobile */
-    @media (max-width: 900px) {
-      .table-wrapper { overflow-x: auto; }
+    @media(max-width:900px){
+      .tbl-scroll { overflow-x: auto; }
       table { min-width: 800px; }
     }
   </style>
@@ -562,58 +468,58 @@
 <body>
 
 <main>
-  <div class="container">
+  <div class="wrap">
 
-    <div class="section-card header">
-      <div class="header-bar"></div>
+    <div class="panel hdr">
+      <div class="hdr-bar"></div>
       <div>
-        <h1 class="header-title">Controle de Gratificações</h1>
-        <p class="header-subtitle">Gerencie horários e registro de gratificações dos militares de forma fácil, rápida e prática.</p>
+        <h1>Controle de Gratificações</h1>
+        <p>Gerencie horários e registro de gratificações dos militares de forma fácil, rápida e prática.</p>
       </div>
     </div>
 
-    <div class="section-card form-section">
-      <div class="form-grid">
-        <div class="form-group">
-          <label for="nickInput">Nick do Militar:</label>
-          <input type="text" id="nickInput" placeholder="Ex. mitojmcam"/>
+    <div class="panel form-area">
+      <div class="fg">
+        <div class="fc">
+          <label for="inp-nick">Nick do Militar:</label>
+          <input type="text" id="inp-nick" placeholder="Ex. mitojmcam"/>
         </div>
-        <div class="form-group">
+        <div class="fc">
           <label>Função:</label>
-          <div class="dropdown-wrapper" id="funcaoDropdownWrapper">
-            <div class="dropdown-trigger" id="funcaoTrigger">
-              <span id="funcaoLabel">Operador</span>
-              <svg class="chevron" id="funcaoChevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8e929a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          <div class="dd" id="dd-fn">
+            <div class="dd-btn" id="dd-fn-btn">
+              <span id="dd-fn-lbl">Operador</span>
+              <svg class="chv" id="dd-fn-chv" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8e929a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
             </div>
-            <div class="dropdown-menu" id="funcaoMenu"></div>
+            <div class="dd-list" id="dd-fn-list"></div>
           </div>
         </div>
-        <div class="form-group">
-          <label for="horarioInput">Horário de Entrada:</label>
-          <input type="time" id="horarioInput" step="1"/>
+        <div class="fc">
+          <label for="inp-hora">Horário de Entrada:</label>
+          <input type="time" id="inp-hora" step="1"/>
         </div>
-        <div class="form-group" style="padding-bottom:2px;">
-          <label style="visibility:hidden; margin-bottom:10px;">Ação</label>
-          <button class="btn-primary" id="btnRegistrar">REGISTRAR</button>
+        <div class="fc" style="padding-bottom:2px;">
+          <label style="visibility:hidden;margin-bottom:10px;">_</label>
+          <button class="btn-go" id="btn-reg">REGISTRAR</button>
         </div>
       </div>
     </div>
 
-    <div class="section-card table-section">
-      <div class="table-wrapper" id="tableWrapper">
+    <div class="panel tbl-area">
+      <div class="tbl-scroll" id="tbl-wrap">
         <table>
           <thead>
             <tr>
               <th>Nick</th>
-              <th class="center">Função</th>
-              <th class="center">Entrada</th>
-              <th class="center">Nova Liberação</th>
-              <th class="center">Tempo Restante</th>
-              <th class="center">Ações</th>
+              <th class="c">Função</th>
+              <th class="c">Entrada</th>
+              <th class="c">Nova Liberação</th>
+              <th class="c">Tempo Restante</th>
+              <th class="c">Ações</th>
             </tr>
           </thead>
-          <tbody id="tableBody">
-            <tr class="empty-row"><td colspan="6">Nenhum militar registrado ainda.</td></tr>
+          <tbody id="corpo">
+            <tr class="empty"><td colspan="6">Nenhum militar registrado ainda.</td></tr>
           </tbody>
         </table>
       </div>
@@ -622,571 +528,433 @@
   </div>
 </main>
 
-<div id="toast-container"></div>
+<div id="toasts"></div>
 
 <script>
-(function() {
-  var militares = JSON.parse(localStorage.getItem('militares_data') || '[]').map(function(m) {
-    return {
-      id: m.id,
-      nick: m.nick,
-      funcao: m.funcao,
-      horarioEntrada: new Date(m.horarioEntrada),
-      proximaGratificacao: new Date(m.proximaGratificacao)
-    };
-  });
+(function(){
 
-  var editingId = null;
-  var currentFuncao = 'Operador';
-  var currentEditFuncao = '';
-  var notifiedIds = {};
-  var audioCtx = null;
-  var audioDesbloqueado = false;
+  var lista = [], editId = null, fnAtual = 'Operador', fnEdit = '';
+  var notifs = {}, actx = null, somOk = false;
+  var INTERVALO = 20 * 60 * 1000;
+  var DIA = 864e5;
 
-  var TEMPO_GRATIFICACAO = 20 * 60 * 1000;
-  var DIA_MS = 24 * 60 * 60 * 1000;
-
-  var funcoes = [
-    'Operador', 'Sentinela', 'Auxiliar de Cabo da Guarda',
-    'Cabo da Guarda', 'Auxiliar de Oficial da Guarda',
-    'Recepcionista', 'Auxiliar de Operadores'
+  var fns = [
+    'Operador','Sentinela','Auxiliar de Cabo da Guarda',
+    'Cabo da Guarda','Auxiliar de Oficial da Guarda',
+    'Recepcionista','Auxiliar de Operadores'
   ];
 
-  var els = {
-    nickInput: document.getElementById('nickInput'),
-    horarioInput: document.getElementById('horarioInput'),
-    btnRegistrar: document.getElementById('btnRegistrar'),
-    funcaoTrigger: document.getElementById('funcaoTrigger'),
-    funcaoLabel: document.getElementById('funcaoLabel'),
-    funcaoMenu: document.getElementById('funcaoMenu'),
-    funcaoChevron: document.getElementById('funcaoChevron'),
-    funcaoWrapper: document.getElementById('funcaoDropdownWrapper'),
-    tableBody: document.getElementById('tableBody'),
-    toastContainer: document.getElementById('toast-container')
-  };
+  var $ = function(id){ return document.getElementById(id); };
 
-  // web worker pra manter o timer rodando em aba inativa
-  var workerBlob = new Blob([
-    'setInterval(function() { postMessage("tick"); }, 1000);'
-  ], { type: 'application/javascript' });
-  var workerUrl = URL.createObjectURL(workerBlob);
-  var worker = new Worker(workerUrl);
+  var inpNick  = $('inp-nick'),
+      inpHora  = $('inp-hora'),
+      btnReg   = $('btn-reg'),
+      ddFnBtn  = $('dd-fn-btn'),
+      ddFnLbl  = $('dd-fn-lbl'),
+      ddFnList = $('dd-fn-list'),
+      ddFnChv  = $('dd-fn-chv'),
+      ddFnWrap = $('dd-fn'),
+      corpo    = $('corpo'),
+      toasts   = $('toasts');
 
-  worker.onmessage = function() {
-    checarNotificacoes();
-    atualizarTimers();
-  };
+  var ddAberto = false, eddAberto = false;
 
-  // desbloquear audio na primeira interação
-  function desbloquearAudio() {
-    if (audioDesbloqueado) return;
+  // carregar dados salvos
+  try {
+    var raw = JSON.parse(localStorage.getItem('grat_data') || '[]');
+    for(var i=0; i<raw.length; i++){
+      lista.push({
+        id: raw[i].id, nick: raw[i].nick, funcao: raw[i].funcao,
+        entrada: new Date(raw[i].entrada),
+        proxima: new Date(raw[i].proxima)
+      });
+    }
+  } catch(e){ lista = []; }
+
+  // ticker em background
+  var wk = new Worker(URL.createObjectURL(new Blob([
+    'setInterval(function(){postMessage(1)},1000)'
+  ],{type:'application/javascript'})));
+
+  wk.onmessage = function(){ checar(); ticks(); };
+
+  // ativar audio no primeiro clique/tecla
+  function ativarAudio(){
+    if(somOk) return;
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if(!AC) return;
+      if(!actx) actx = new AC();
+      if(actx.state==='suspended') actx.resume();
+      var o = actx.createOscillator(), g = actx.createGain();
+      g.gain.value = 0; o.connect(g); g.connect(actx.destination);
+      o.start(); o.stop(actx.currentTime+.01);
+      somOk = true;
+    } catch(e){}
+  }
+  document.addEventListener('click', ativarAudio);
+  document.addEventListener('keydown', ativarAudio);
 
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
-      gain.gain.value = 0;
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.01);
-
-      audioDesbloqueado = true;
-    } catch(e) {}
+  // montar lista de funções
+  for(var i=0; i<fns.length; i++){
+    (function(f){
+      var el = document.createElement('div');
+      el.className = 'dd-opt';
+      el.textContent = f;
+      el.addEventListener('click', function(){ pickFn(f); });
+      ddFnList.appendChild(el);
+    })(fns[i]);
   }
 
-  document.addEventListener('click', desbloquearAudio);
-  document.addEventListener('keydown', desbloquearAudio);
-
-  // popular dropdown de funções
-  funcoes.forEach(function(f) {
-    var item = document.createElement('div');
-    item.className = 'dropdown-item';
-    item.textContent = f;
-    item.addEventListener('click', function() { selecionarFuncao(f); });
-    els.funcaoMenu.appendChild(item);
-  });
-
-  function salvarDados() {
-    var data = militares.map(function(m) {
-      return {
-        id: m.id,
-        nick: m.nick,
-        funcao: m.funcao,
-        horarioEntrada: m.horarioEntrada.getTime(),
-        proximaGratificacao: m.proximaGratificacao.getTime()
-      };
-    });
-    localStorage.setItem('militares_data', JSON.stringify(data));
-  }
-
-  var formDropdownAberto = false;
-
-  function toggleFormDropdown() {
-    formDropdownAberto = !formDropdownAberto;
-    els.funcaoMenu.classList.toggle('open', formDropdownAberto);
-    els.funcaoTrigger.classList.toggle('open', formDropdownAberto);
-    els.funcaoChevron.classList.toggle('rotated', formDropdownAberto);
-  }
-
-  function selecionarFuncao(valor) {
-    currentFuncao = valor;
-    formDropdownAberto = false;
-    els.funcaoLabel.textContent = valor;
-    els.funcaoMenu.classList.remove('open');
-    els.funcaoTrigger.classList.remove('open');
-    els.funcaoChevron.classList.remove('rotated');
-  }
-
-  els.funcaoTrigger.addEventListener('click', toggleFormDropdown);
-
-  var editDropdownAberto = false;
-
-  function toggleEditDropdown() {
-    editDropdownAberto = !editDropdownAberto;
-    var menu = document.getElementById('editFuncaoMenu');
-    var chevron = document.getElementById('editFuncaoChevron');
-    var trigger = document.getElementById('editFuncaoTrigger');
-    if (menu) menu.classList.toggle('open', editDropdownAberto);
-    if (chevron) chevron.classList.toggle('rotated', editDropdownAberto);
-    if (trigger) trigger.classList.toggle('open', editDropdownAberto);
-  }
-
-  function selecionarEditFuncao(valor) {
-    currentEditFuncao = valor;
-    editDropdownAberto = false;
-    var label = document.getElementById('editFuncaoLabel');
-    var menu = document.getElementById('editFuncaoMenu');
-    var chevron = document.getElementById('editFuncaoChevron');
-    var trigger = document.getElementById('editFuncaoTrigger');
-    if (label) label.textContent = valor;
-    if (menu) menu.classList.remove('open');
-    if (chevron) chevron.classList.remove('rotated');
-    if (trigger) trigger.classList.remove('open');
-  }
-
-  document.addEventListener('mousedown', function(e) {
-    if (!els.funcaoWrapper.contains(e.target)) {
-      formDropdownAberto = false;
-      els.funcaoMenu.classList.remove('open');
-      els.funcaoTrigger.classList.remove('open');
-      els.funcaoChevron.classList.remove('rotated');
+  function salvar(){
+    var out = [];
+    for(var i=0; i<lista.length; i++){
+      out.push({
+        id: lista[i].id, nick: lista[i].nick, funcao: lista[i].funcao,
+        entrada: lista[i].entrada.getTime(),
+        proxima: lista[i].proxima.getTime()
+      });
     }
+    localStorage.setItem('grat_data', JSON.stringify(out));
+  }
 
-    var editWrapper = document.getElementById('editFuncaoWrapper');
-    if (editWrapper && !editWrapper.contains(e.target)) {
-      editDropdownAberto = false;
-      var m = document.getElementById('editFuncaoMenu');
-      var c = document.getElementById('editFuncaoChevron');
-      var t = document.getElementById('editFuncaoTrigger');
-      if (m) m.classList.remove('open');
-      if (c) c.classList.remove('rotated');
-      if (t) t.classList.remove('open');
+  function toggleDd(){
+    ddAberto = !ddAberto;
+    ddFnList.classList.toggle('on', ddAberto);
+    ddFnBtn.classList.toggle('on', ddAberto);
+    ddFnChv.classList.toggle('flip', ddAberto);
+  }
+
+  function pickFn(v){
+    fnAtual = v;
+    ddAberto = false;
+    ddFnLbl.textContent = v;
+    ddFnList.classList.remove('on');
+    ddFnBtn.classList.remove('on');
+    ddFnChv.classList.remove('flip');
+  }
+
+  ddFnBtn.addEventListener('click', toggleDd);
+
+  function toggleEdd(){
+    eddAberto = !eddAberto;
+    var m = $('edd-list'), c = $('edd-chv'), b = $('edd-btn');
+    if(m) m.classList.toggle('on', eddAberto);
+    if(c) c.classList.toggle('flip', eddAberto);
+    if(b) b.classList.toggle('on', eddAberto);
+  }
+
+  function pickEdd(v){
+    fnEdit = v;
+    eddAberto = false;
+    var l = $('edd-lbl'), m = $('edd-list'), c = $('edd-chv'), b = $('edd-btn');
+    if(l) l.textContent = v;
+    if(m) m.classList.remove('on');
+    if(c) c.classList.remove('flip');
+    if(b) b.classList.remove('on');
+  }
+
+  document.addEventListener('mousedown', function(e){
+    if(!ddFnWrap.contains(e.target)){
+      ddAberto = false;
+      ddFnList.classList.remove('on');
+      ddFnBtn.classList.remove('on');
+      ddFnChv.classList.remove('flip');
+    }
+    var ew = $('edd-wrap');
+    if(ew && !ew.contains(e.target)){
+      eddAberto = false;
+      var m=$('edd-list'), c=$('edd-chv'), b=$('edd-btn');
+      if(m) m.classList.remove('on');
+      if(c) c.classList.remove('flip');
+      if(b) b.classList.remove('on');
     }
   });
 
-  function toast(msg, tipo) {
-    tipo = tipo || 'info';
+  function msg(txt, tipo){
+    tipo = tipo || 'inf';
     var el = document.createElement('div');
     el.className = 'toast ' + tipo;
-    el.innerHTML = '<div class="toast-dot"></div><span>' + escHtml(msg) + '</span>';
-    els.toastContainer.appendChild(el);
-    setTimeout(function() {
-      el.classList.add('hiding');
-      setTimeout(function() { el.remove(); }, 320);
+    el.innerHTML = '<div class="td"></div><span>'+esc(txt)+'</span>';
+    toasts.appendChild(el);
+    setTimeout(function(){
+      el.classList.add('out');
+      setTimeout(function(){ el.remove(); }, 320);
     }, 3500);
   }
 
-  // som com 3 notas ascendentes
-  function tocarSom() {
+  function beep(){
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-
-      var ctx = audioCtx;
-      var t = ctx.currentTime;
-
-      var osc1 = ctx.createOscillator();
-      var gain1 = ctx.createGain();
-      osc1.type = 'sine';
-      osc1.frequency.value = 587.33;
-      gain1.gain.setValueAtTime(0, t);
-      gain1.gain.linearRampToValueAtTime(0.25, t + 0.03);
-      gain1.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
-      osc1.connect(gain1);
-      gain1.connect(ctx.destination);
-      osc1.start(t);
-      osc1.stop(t + 0.35);
-
-      var osc2 = ctx.createOscillator();
-      var gain2 = ctx.createGain();
-      osc2.type = 'sine';
-      osc2.frequency.value = 783.99;
-      gain2.gain.setValueAtTime(0, t + 0.15);
-      gain2.gain.linearRampToValueAtTime(0.25, t + 0.18);
-      gain2.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
-      osc2.connect(gain2);
-      gain2.connect(ctx.destination);
-      osc2.start(t + 0.15);
-      osc2.stop(t + 0.55);
-
-      var osc3 = ctx.createOscillator();
-      var gain3 = ctx.createGain();
-      osc3.type = 'sine';
-      osc3.frequency.value = 987.77;
-      gain3.gain.setValueAtTime(0, t + 0.3);
-      gain3.gain.linearRampToValueAtTime(0.3, t + 0.33);
-      gain3.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
-      osc3.connect(gain3);
-      gain3.connect(ctx.destination);
-      osc3.start(t + 0.3);
-      osc3.stop(t + 0.8);
-    } catch(e) {}
+      if(!AC) return;
+      if(!actx) actx = new AC();
+      if(actx.state==='suspended') actx.resume();
+      var t = actx.currentTime;
+      var notas = [587.33, 783.99, 987.77];
+      var offsets = [0, .15, .3];
+      var durs = [.35, .55, .8];
+      var vols = [.25, .25, .3];
+      for(var i=0; i<3; i++){
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'sine';
+        o.frequency.value = notas[i];
+        g.gain.setValueAtTime(0, t+offsets[i]);
+        g.gain.linearRampToValueAtTime(vols[i], t+offsets[i]+.03);
+        g.gain.exponentialRampToValueAtTime(.001, t+durs[i]);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t+offsets[i]); o.stop(t+durs[i]);
+      }
+    } catch(e){}
   }
 
-  function escHtml(str) {
-    var div = document.createElement('div');
-    div.appendChild(document.createTextNode(str));
-    return div.innerHTML;
+  function esc(s){
+    var d = document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
   }
 
-  function gerarId() {
+  function uid(){
     return Math.random().toString(36).slice(2) + Date.now().toString(36);
   }
 
-  function formatarHora(date) {
-    var h = String(date.getHours()).padStart(2, '0');
-    var m = String(date.getMinutes()).padStart(2, '0');
-    var s = String(date.getSeconds()).padStart(2, '0');
-    return h + ':' + m + ':' + s;
+  function fmt(d){
+    return [d.getHours(), d.getMinutes(), d.getSeconds()]
+      .map(function(n){ return String(n).padStart(2,'0'); }).join(':');
   }
 
-  function timeParaDate(timeStr) {
-    var partes = timeStr.split(':');
-    var h = parseInt(partes[0]) || 0;
-    var m = parseInt(partes[1]) || 0;
-    var s = parseInt(partes[2]) || 0;
-    var agora = new Date();
-    var d = new Date(agora);
-    d.setHours(h, m, s, 0);
-    if (d.getTime() > agora.getTime()) {
-      d.setTime(d.getTime() - DIA_MS);
-    }
+  function parseTime(s){
+    var p = s.split(':');
+    var h = +p[0]||0, m = +p[1]||0, sec = +p[2]||0;
+    var now = new Date(), d = new Date(now);
+    d.setHours(h,m,sec,0);
+    if(d > now) d.setTime(d.getTime() - DIA);
     return d;
   }
 
-  function dateParaTimeInput(date) {
-    return formatarHora(date);
-  }
-
-  function calcularContagem(proxima) {
-    var diff = proxima.getTime() - Date.now();
-    if (diff <= 0) return { texto: '00:00', acabou: true };
-    var totalSeg = Math.ceil(diff / 1000);
-    var min = Math.floor(totalSeg / 60);
-    var seg = totalSeg % 60;
+  function contagem(prox){
+    var diff = prox.getTime() - Date.now();
+    if(diff <= 0) return { txt:'00:00', fim:true };
+    var ts = Math.ceil(diff/1000);
     return {
-      texto: String(min).padStart(2, '0') + ':' + String(seg).padStart(2, '0'),
-      acabou: false
+      txt: String(Math.floor(ts/60)).padStart(2,'0') + ':' + String(ts%60).padStart(2,'0'),
+      fim: false
     };
   }
 
-  function buscarMilitar(id) {
-    for (var i = 0; i < militares.length; i++) {
-      if (militares[i].id === id) return militares[i];
-    }
+  function achar(id){
+    for(var i=0; i<lista.length; i++) if(lista[i].id===id) return lista[i];
     return null;
   }
 
-  // checa timers e dispara som
-  function checarNotificacoes() {
-    var tocar = false;
-
-    for (var i = 0; i < militares.length; i++) {
-      var m = militares[i];
-      var diff = m.proximaGratificacao.getTime() - Date.now();
-      if (diff <= 0 && !notifiedIds[m.id]) {
-        notifiedIds[m.id] = true;
-        if (diff > -2000) tocar = true;
+  function checar(){
+    var play = false;
+    for(var i=0; i<lista.length; i++){
+      var m = lista[i];
+      var diff = m.proxima.getTime() - Date.now();
+      if(diff <= 0 && !notifs[m.id]){
+        notifs[m.id] = true;
+        if(diff > -2000) play = true;
       }
     }
-
-    if (tocar) {
-      tocarSom();
-    }
+    if(play) beep();
   }
 
-  function registrar() {
-    var nick = els.nickInput.value.trim();
-    var horario = els.horarioInput.value;
+  function registrar(){
+    var nick = inpNick.value.trim();
+    var hora = inpHora.value;
+    if(!nick || !hora){ msg('Preencha todos os campos!','err'); return; }
 
-    if (!nick || !horario) {
-      toast('Preencha todos os campos!', 'error');
-      return;
-    }
+    var ent = parseTime(hora);
+    lista.push({ id:uid(), nick:nick, funcao:fnAtual, entrada:ent, proxima:new Date(ent.getTime()+INTERVALO) });
 
-    var entrada = timeParaDate(horario);
-    var proxima = new Date(entrada.getTime() + TEMPO_GRATIFICACAO);
-
-    militares.push({
-      id: gerarId(),
-      nick: nick,
-      funcao: currentFuncao,
-      horarioEntrada: entrada,
-      proximaGratificacao: proxima
-    });
-
-    salvarDados();
-    toast('Militar registrado!', 'success');
-
-    els.nickInput.value = '';
-    els.horarioInput.value = '';
-    selecionarFuncao('Operador');
-    renderizar();
+    salvar();
+    msg('Militar registrado!','ok');
+    inpNick.value = '';
+    inpHora.value = '';
+    pickFn('Operador');
+    render();
   }
 
-  els.btnRegistrar.addEventListener('click', registrar);
+  btnReg.addEventListener('click', registrar);
 
-  function excluir(id) {
-    var m = buscarMilitar(id);
-    if (!m) return;
-
-    militares = militares.filter(function(x) { return x.id !== id; });
-    delete notifiedIds[id];
-    if (editingId === id) editingId = null;
-
-    salvarDados();
-    toast('Militar ' + m.nick + ' removido.', 'info');
-    renderizar();
+  function excluir(id){
+    var m = achar(id);
+    if(!m) return;
+    lista = lista.filter(function(x){ return x.id!==id; });
+    delete notifs[id];
+    if(editId===id) editId = null;
+    salvar();
+    msg('Militar '+m.nick+' removido.','inf');
+    render();
   }
 
-  function iniciarEdicao(id) {
-    if (editingId) return;
-    var m = buscarMilitar(id);
-    if (!m) return;
+  function editar(id){
+    if(editId) return;
+    var m = achar(id);
+    if(!m) return;
+    editId = id;
+    fnEdit = m.funcao;
+    eddAberto = false;
+    render();
 
-    editingId = id;
-    currentEditFuncao = m.funcao;
-    editDropdownAberto = false;
-    renderizar();
-
-    var nickEl = document.getElementById('editNickInput');
-    var timeEl = document.getElementById('editHorarioInput');
-    if (nickEl) { nickEl.value = m.nick; nickEl.focus(); }
-    if (timeEl) timeEl.value = dateParaTimeInput(m.horarioEntrada);
+    var ni = $('e-nick'), ti = $('e-hora');
+    if(ni){ ni.value = m.nick; ni.focus(); }
+    if(ti) ti.value = fmt(m.entrada);
   }
 
-  function cancelarEdicao() {
-    editingId = null;
-    editDropdownAberto = false;
-    currentEditFuncao = '';
-    renderizar();
+  function cancelar(){
+    editId = null;
+    eddAberto = false;
+    fnEdit = '';
+    render();
   }
 
-  function salvarEdicao() {
-    if (!editingId) return;
+  function salvarEd(){
+    if(!editId) return;
+    var ni = $('e-nick'), ti = $('e-hora');
+    if(!ni||!ti) return;
+    var nick = ni.value.trim(), hora = ti.value;
+    if(!nick||!fnEdit||!hora){ msg('Preencha todos os campos!','err'); return; }
 
-    var nickEl = document.getElementById('editNickInput');
-    var timeEl = document.getElementById('editHorarioInput');
-    if (!nickEl || !timeEl) return;
-
-    var nick = nickEl.value.trim();
-    var horario = timeEl.value;
-
-    if (!nick || !currentEditFuncao || !horario) {
-      toast('Preencha todos os campos!', 'error');
-      return;
-    }
-
-    var entrada = timeParaDate(horario);
-    var proxima = new Date(entrada.getTime() + TEMPO_GRATIFICACAO);
-    var id = editingId;
-
-    for (var i = 0; i < militares.length; i++) {
-      if (militares[i].id === id) {
-        militares[i].nick = nick;
-        militares[i].funcao = currentEditFuncao;
-        militares[i].horarioEntrada = entrada;
-        militares[i].proximaGratificacao = proxima;
+    var ent = parseTime(hora);
+    for(var i=0; i<lista.length; i++){
+      if(lista[i].id===editId){
+        lista[i].nick = nick;
+        lista[i].funcao = fnEdit;
+        lista[i].entrada = ent;
+        lista[i].proxima = new Date(ent.getTime()+INTERVALO);
         break;
       }
     }
 
-    delete notifiedIds[id];
-    salvarDados();
-    toast('Militar atualizado!', 'success');
-
-    editingId = null;
-    editDropdownAberto = false;
-    currentEditFuncao = '';
-    renderizar();
+    delete notifs[editId];
+    salvar();
+    msg('Militar atualizado!','ok');
+    editId = null; eddAberto = false; fnEdit = '';
+    render();
   }
 
-  function gratificar(id) {
-    var m = buscarMilitar(id);
-    if (!m) return;
-
-    var agora = Date.now();
-    m.horarioEntrada = new Date(agora);
-    m.proximaGratificacao = new Date(agora + TEMPO_GRATIFICACAO);
-    delete notifiedIds[id];
-
-    salvarDados();
-    toast(m.nick + ' gratificado!', 'success');
-    renderizar();
+  function gratificar(id){
+    var m = achar(id);
+    if(!m) return;
+    var now = Date.now();
+    m.entrada = new Date(now);
+    m.proxima = new Date(now + INTERVALO);
+    delete notifs[id];
+    salvar();
+    msg(m.nick+' gratificado!','ok');
+    render();
   }
 
-  function atualizarTimers() {
-    for (var i = 0; i < militares.length; i++) {
-      var m = militares[i];
-      if (editingId === m.id) continue;
-
-      var badge = document.getElementById('timer-' + m.id);
-      var btn = document.getElementById('grat-' + m.id);
-      if (!badge || !btn) continue;
-
-      var info = calcularContagem(m.proximaGratificacao);
-      badge.textContent = info.texto;
-
-      if (info.acabou) {
-        btn.className = 'btn-gratificar active';
-        btn.disabled = false;
-      } else {
-        btn.className = 'btn-gratificar disabled';
-        btn.disabled = true;
-      }
+  function ticks(){
+    for(var i=0; i<lista.length; i++){
+      var m = lista[i];
+      if(editId===m.id) continue;
+      var bg = $('t-'+m.id), bt = $('g-'+m.id);
+      if(!bg||!bt) continue;
+      var c = contagem(m.proxima);
+      bg.textContent = c.txt;
+      bt.className = 'btn-g '+(c.fim?'ok':'off');
+      bt.disabled = !c.fim;
     }
   }
 
-  function renderizar() {
-    var tbody = els.tableBody;
+  // ícones svg como strings pra não repetir toda hora
+  var svgEdit = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>';
+  var svgDel = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>';
+  var svgX = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+  var svgChv = '<svg class="chv" id="edd-chv" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8e929a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 
-    if (militares.length === 0) {
-      tbody.innerHTML = '<tr class="empty-row"><td colspan="6">Nenhum militar registrado ainda.</td></tr>';
+  function render(){
+    if(!lista.length){
+      corpo.innerHTML = '<tr class="empty"><td colspan="6">Nenhum militar registrado ainda.</td></tr>';
       return;
     }
 
-    var html = '';
+    var h = '';
 
-    for (var i = 0; i < militares.length; i++) {
-      var m = militares[i];
+    for(var i=0; i<lista.length; i++){
+      var m = lista[i];
 
-      if (editingId === m.id) {
-        var opcoesHtml = '';
-        for (var j = 0; j < funcoes.length; j++) {
-          opcoesHtml += '<div class="edit-dropdown-item" data-funcao="' + escHtml(funcoes[j]) + '">' + escHtml(funcoes[j]) + '</div>';
-        }
+      if(editId===m.id){
+        var opts = '';
+        for(var j=0; j<fns.length; j++)
+          opts += '<div class="dd-opt" data-fn="'+esc(fns[j])+'">'+esc(fns[j])+'</div>';
 
-        html += '<tr class="editing-row">'
-          + '<td><input id="editNickInput" class="edit-input nick-input" placeholder="Nick do Militar" value="' + escHtml(m.nick) + '"/></td>'
-          + '<td class="center">'
-          +   '<div class="edit-dropdown-wrapper" id="editFuncaoWrapper">'
-          +     '<div class="edit-dropdown-trigger" id="editFuncaoTrigger">'
-          +       '<span id="editFuncaoLabel">' + escHtml(currentEditFuncao) + '</span>'
-          +       '<svg id="editFuncaoChevron" class="chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8e929a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
-          +     '</div>'
-          +     '<div class="edit-dropdown-menu" id="editFuncaoMenu">' + opcoesHtml + '</div>'
-          +   '</div>'
-          + '</td>'
-          + '<td class="center"><input id="editHorarioInput" type="time" step="1" class="edit-input time-input" value="' + dateParaTimeInput(m.horarioEntrada) + '"/></td>'
-          + '<td class="center muted-text">—</td>'
-          + '<td class="center muted-text">—</td>'
-          + '<td class="center">'
-          +   '<div class="edit-actions">'
-          +     '<button class="btn-save" id="btnSalvarEdicao">Salvar</button>'
-          +     '<button class="btn-cancel" id="btnCancelarEdicao" title="Cancelar">'
-          +       '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
-          +     '</button>'
-          +   '</div>'
-          + '</td>'
-          + '</tr>';
+        h += '<tr class="erow">'
+          +'<td><input id="e-nick" class="einp ni" placeholder="Nick" value="'+esc(m.nick)+'"/></td>'
+          +'<td class="c"><div class="dd edd" id="edd-wrap">'
+          +  '<div class="dd-btn" id="edd-btn"><span id="edd-lbl">'+esc(fnEdit)+'</span>'+svgChv+'</div>'
+          +  '<div class="dd-list" id="edd-list">'+opts+'</div>'
+          +'</div></td>'
+          +'<td class="c"><input id="e-hora" type="time" step="1" class="einp ti" value="'+fmt(m.entrada)+'"/></td>'
+          +'<td class="c dim">—</td><td class="c dim">—</td>'
+          +'<td class="c"><div class="eact">'
+          +  '<button class="btn-sv" id="btn-sv">Salvar</button>'
+          +  '<button class="btn-cx" id="btn-cx" title="Cancelar">'+svgX+'</button>'
+          +'</div></td></tr>';
         continue;
       }
 
-      var info = calcularContagem(m.proximaGratificacao);
-      var avatarUrl = 'https://www.habbo.com.br/habbo-imaging/avatarimage?user=' + encodeURIComponent(m.nick) + '&action=std&direction=2&head_direction=2&gesture=sml&size=m&headonly=1';
-      var btnClass = info.acabou ? 'active' : 'disabled';
-      var btnDisabled = info.acabou ? '' : ' disabled';
+      var info = contagem(m.proxima);
+      var avUrl = 'https://www.habbo.com.br/habbo-imaging/avatarimage?user='+encodeURIComponent(m.nick)+'&action=std&direction=2&head_direction=2&gesture=sml&size=m&headonly=1';
 
-      html += '<tr>'
-        + '<td>'
-        +   '<div class="avatar-cell">'
-        +     '<div class="avatar"><img src="' + avatarUrl + '" alt="' + escHtml(m.nick) + '" width="36" height="36" onerror="this.style.display=\'none\'"/></div>'
-        +     '<span class="nick-text">' + escHtml(m.nick) + '</span>'
-        +   '</div>'
-        + '</td>'
-        + '<td class="center muted-text">' + escHtml(m.funcao) + '</td>'
-        + '<td class="center muted-text">' + formatarHora(m.horarioEntrada) + '</td>'
-        + '<td class="center muted-text">' + formatarHora(m.proximaGratificacao) + '</td>'
-        + '<td class="center"><span id="timer-' + m.id + '" class="timer-badge">' + info.texto + '</span></td>'
-        + '<td class="center">'
-        +   '<div class="actions-cell">'
-        +     '<button id="grat-' + m.id + '" class="btn-gratificar ' + btnClass + '" data-action="gratificar" data-id="' + m.id + '"' + btnDisabled + '>Gratificar</button>'
-        +     '<div class="icon-btn-group">'
-        +       '<button class="icon-btn edit" data-action="editar" data-id="' + m.id + '" title="Editar militar">'
-        +         '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>'
-        +       '</button>'
-        +       '<button class="icon-btn delete" data-action="excluir" data-id="' + m.id + '" title="Excluir militar">'
-        +         '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>'
-        +       '</button>'
-        +     '</div>'
-        +   '</div>'
-        + '</td>'
-        + '</tr>';
+      h += '<tr>'
+        +'<td><div class="av-cell"><div class="av"><img src="'+avUrl+'" alt="'+esc(m.nick)+'" width="36" height="36" onerror="this.style.display=\'none\'"/></div><span class="nick">'+esc(m.nick)+'</span></div></td>'
+        +'<td class="c dim">'+esc(m.funcao)+'</td>'
+        +'<td class="c dim">'+fmt(m.entrada)+'</td>'
+        +'<td class="c dim">'+fmt(m.proxima)+'</td>'
+        +'<td class="c"><span id="t-'+m.id+'" class="badge">'+info.txt+'</span></td>'
+        +'<td class="c"><div class="act-cell">'
+        +  '<button id="g-'+m.id+'" class="btn-g '+(info.fim?'ok':'off')+'" data-do="grat" data-id="'+m.id+'"'+(info.fim?'':' disabled')+'>Gratificar</button>'
+        +  '<div class="ib-group">'
+        +    '<button class="ib ie" data-do="edit" data-id="'+m.id+'" title="Editar">'+svgEdit+'</button>'
+        +    '<button class="ib id" data-do="del" data-id="'+m.id+'" title="Excluir">'+svgDel+'</button>'
+        +  '</div>'
+        +'</div></td></tr>';
     }
 
-    tbody.innerHTML = html;
-    vincularEventosTabela();
+    corpo.innerHTML = h;
+    bindTable();
   }
 
-  function vincularEventosTabela() {
-    var botoes = els.tableBody.querySelectorAll('[data-action]');
-    for (var i = 0; i < botoes.length; i++) {
-      (function(btn) {
-        var acao = btn.getAttribute('data-action');
-        var id = btn.getAttribute('data-id');
-        btn.addEventListener('click', function() {
-          if (acao === 'gratificar') gratificar(id);
-          else if (acao === 'editar') iniciarEdicao(id);
-          else if (acao === 'excluir') excluir(id);
+  function bindTable(){
+    var bts = corpo.querySelectorAll('[data-do]');
+    for(var i=0; i<bts.length; i++){
+      (function(b){
+        var act = b.getAttribute('data-do'), id = b.getAttribute('data-id');
+        b.addEventListener('click', function(){
+          if(act==='grat') gratificar(id);
+          else if(act==='edit') editar(id);
+          else if(act==='del') excluir(id);
         });
-      })(botoes[i]);
+      })(bts[i]);
     }
 
-    var btnSalvar = document.getElementById('btnSalvarEdicao');
-    var btnCancelar = document.getElementById('btnCancelarEdicao');
-    if (btnSalvar) btnSalvar.addEventListener('click', salvarEdicao);
-    if (btnCancelar) btnCancelar.addEventListener('click', cancelarEdicao);
+    var bs = $('btn-sv'), bc = $('btn-cx');
+    if(bs) bs.addEventListener('click', salvarEd);
+    if(bc) bc.addEventListener('click', cancelar);
 
-    var editTrigger = document.getElementById('editFuncaoTrigger');
-    if (editTrigger) editTrigger.addEventListener('click', toggleEditDropdown);
+    var eb = $('edd-btn');
+    if(eb) eb.addEventListener('click', toggleEdd);
 
-    var editItems = document.querySelectorAll('.edit-dropdown-item');
-    for (var j = 0; j < editItems.length; j++) {
-      (function(item) {
-        item.addEventListener('click', function() {
-          selecionarEditFuncao(item.getAttribute('data-funcao'));
-        });
-      })(editItems[j]);
+    var items = document.querySelectorAll('.edd .dd-opt');
+    for(var j=0; j<items.length; j++){
+      (function(it){
+        it.addEventListener('click', function(){ pickEdd(it.getAttribute('data-fn')); });
+      })(items[j]);
     }
   }
 
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
-      if (editingId) salvarEdicao();
-      else registrar();
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Enter' && e.target.tagName==='INPUT'){
+      editId ? salvarEd() : registrar();
     }
-    if (e.key === 'Escape' && editingId) {
-      cancelarEdicao();
-    }
+    if(e.key==='Escape' && editId) cancelar();
   });
 
-  renderizar();
+  render();
+
 })();
 </script>
 </body>
