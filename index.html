@@ -677,13 +677,6 @@
     atualizarTimers();
   };
 
-  // pedir permissão de notificação quando o usuario interagir
-  function pedirPermissaoNotificacao() {
-    if ('Notification' in window && Notification.permission === 'default') {
-      Notification.requestPermission();
-    }
-  }
-
   // desbloquear audio na primeira interação
   function desbloquearAudio() {
     if (audioDesbloqueado) return;
@@ -705,14 +698,8 @@
     } catch(e) {}
   }
 
-  document.addEventListener('click', function() {
-    desbloquearAudio();
-    pedirPermissaoNotificacao();
-  });
-  document.addEventListener('keydown', function() {
-    desbloquearAudio();
-    pedirPermissaoNotificacao();
-  });
+  document.addEventListener('click', desbloquearAudio);
+  document.addEventListener('keydown', desbloquearAudio);
 
   // popular dropdown de funções
   funcoes.forEach(function(f) {
@@ -862,28 +849,6 @@
     } catch(e) {}
   }
 
-  // notificação do sistema (funciona em aba inativa)
-  function enviarNotificacao(nick) {
-    if (!('Notification' in window)) return;
-    if (Notification.permission !== 'granted') return;
-
-    var notif = new Notification('Gratificação Liberada!', {
-      body: nick + ' está pronto para ser gratificado.',
-      icon: 'https://www.habbo.com.br/habbo-imaging/avatarimage?user=' + encodeURIComponent(nick) + '&action=std&direction=2&head_direction=2&gesture=sml&size=m&headonly=1',
-      silent: false,
-      requireInteraction: false
-    });
-
-    // ao clicar na notificação, foca na aba
-    notif.onclick = function() {
-      window.focus();
-      notif.close();
-    };
-
-    // fecha sozinha depois de 5s
-    setTimeout(function() { notif.close(); }, 5000);
-  }
-
   function escHtml(str) {
     var div = document.createElement('div');
     div.appendChild(document.createTextNode(str));
@@ -938,27 +903,21 @@
     return null;
   }
 
-  // checa timers e dispara som + notificação do sistema
+  // checa timers e dispara som
   function checarNotificacoes() {
     var tocar = false;
-    var nicksParaNotificar = [];
 
     for (var i = 0; i < militares.length; i++) {
       var m = militares[i];
       var diff = m.proximaGratificacao.getTime() - Date.now();
       if (diff <= 0 && !notifiedIds[m.id]) {
         notifiedIds[m.id] = true;
-        nicksParaNotificar.push(m.nick);
         if (diff > -2000) tocar = true;
       }
     }
 
     if (tocar) {
       tocarSom();
-      // manda notificação do sistema pra cada militar
-      for (var j = 0; j < nicksParaNotificar.length; j++) {
-        enviarNotificacao(nicksParaNotificar[j]);
-      }
     }
   }
 
