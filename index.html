@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Controle de Gratificações</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-main: #191b1f;
+      --bg-card: #202327;
+      --bg-input: #2a2e32;
+      --border: #2e3136;
+      --text-primary: #e4e5e7;
+      --text-secondary: #8e929a;
+      --text-muted: #5e626b;
+      --accent: #eaa506;
+      --accent-hover: #d49405;
+      --font-sans: 'Inter', sans-serif;
+      --font-ubuntu: 'Ubuntu', sans-serif;
+    }
+
+    html, body {
+      background: var(--bg-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      color: var(--text-primary);
+    }
+
+    main {
+      min-height: 100vh;
+      background: var(--bg-main);
+      padding: 1rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    @media(min-width: 640px) {
+      main { padding: 2rem; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1152px;
+      background: var(--bg-card);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+    }
+
+    @media(min-width: 640px) {
+      .container { padding: 2rem; margin-top: 2.5rem; }
+    }
+
+    .section-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      background: transparent;
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    @media(min-width: 640px) {
+      .header { flex-direction: row; align-items: center; }
+    }
+
+    .header-bar {
+      display: none;
+      height: 42px;
+      width: 3.5px;
+      background: var(--accent);
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+
+    @media(min-width: 640px) {
+      .header-bar { display: block; }
+    }
+
+    .header-title {
+      font-family: var(--font-ubuntu);
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text-primary);
+      letter-spacing: 0.025em;
+      margin-bottom: 4px;
+    }
+
+    .header-subtitle {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .form-section { padding: 1.5rem 2rem; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: end;
+    }
+
+    @media(min-width: 768px) {
+      .form-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .form-group { display: flex; flex-direction: column; }
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    input[type="text"],
+    input[type="time"] {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 1rem;
+      height: 42px;
+      font-size: 14px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.15s;
+      color-scheme: dark;
+    }
+
+    input[type="text"]::placeholder { color: var(--text-secondary); }
+    input[type="text"]:focus,
+    input[type="time"]:focus { border-color: var(--accent); }
+
+    .dropdown-wrapper { position: relative; z-index: 50; }
+
+    .dropdown-trigger {
+      width: 100%;
+      height: 42px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 1rem;
+      font-size: 14px;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.15s;
+      user-select: none;
+    }
+
+    .dropdown-trigger:hover,
+    .dropdown-trigger.open { border-color: var(--accent); }
+
+    .dropdown-trigger span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chevron {
+      flex-shrink: 0;
+      margin-left: 8px;
+      transition: transform 0.2s;
+    }
+
+    .chevron.rotated { transform: rotate(180deg); }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 0;
+      z-index: 100;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+      display: none;
+      flex-direction: column;
+    }
+
+    .dropdown-menu.open { display: flex; }
+
+    .dropdown-item {
+      padding: 6px 1rem;
+      font-size: 14px;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(234,165,6,0.1);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 42px;
+      background: var(--accent);
+      color: #000;
+      font-family: var(--font-ubuntu);
+      font-weight: 700;
+      font-size: 13px;
+      border: none;
+      border-radius: 10px;
+      padding: 0 1.5rem;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .table-section { padding: 1rem 1.5rem 0.5rem; }
+
+    .table-wrapper { width: 100%; overflow: visible; }
+
+    table {
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+      border-collapse: collapse;
+      table-layout: auto;
+    }
+
+    thead th {
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 0 12px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    thead th.center { text-align: center; }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+    tbody tr.editing-row { background: rgba(42,46,50,0.3); }
+    tbody tr.editing-row:hover { background: rgba(42,46,50,0.3); }
+
+    td { padding: 14px 12px; vertical-align: middle; white-space: nowrap; }
+    td.center { text-align: center; }
+
+    .avatar-cell { display: flex; align-items: center; gap: 12px; }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .avatar img { display: block; }
+
+    .nick-text { font-size: 13px; color: var(--text-primary); font-weight: 600; }
+    .muted-text { font-size: 13px; color: var(--text-secondary); }
+
+    .timer-badge {
+      display: inline-block;
+      min-width: 80px;
+      text-align: center;
+      font-family: monospace;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      background: rgba(234,165,6,0.1);
+      color: var(--accent);
+      border: 1px solid rgba(234,165,6,0.3);
+    }
+
+    .actions-cell { display: flex; align-items: center; justify-content: center; gap: 12px; }
+
+    .btn-gratificar {
+      font-size: 12px;
+      padding: 10px 24px;
+      font-weight: 700;
+      font-family: var(--font-ubuntu);
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .btn-gratificar.active {
+      background: var(--accent);
+      color: #000;
+      box-shadow: 0 4px 14px rgba(234,165,6,0.3);
+    }
+
+    .btn-gratificar.active:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 6px 20px rgba(234,165,6,0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-gratificar.disabled {
+      background: #9e6f00;
+      color: rgba(0,0,0,0.6);
+      cursor: not-allowed;
+      border: 1px solid rgba(184,128,0,0.2);
+    }
+
+    .icon-btn-group { display: flex; align-items: center; gap: 4px; }
+
+    .icon-btn {
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+      color: var(--text-muted);
+    }
+
+    .icon-btn.edit:hover {
+      color: var(--accent);
+      border-color: rgba(234,165,6,0.2);
+      background: rgba(234,165,6,0.1);
+    }
+
+    .icon-btn.delete:hover {
+      color: #f87171;
+      border-color: rgba(248,113,113,0.2);
+      background: rgba(248,113,113,0.1);
+    }
+
+    .empty-row td {
+      padding: 48px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .edit-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 1rem;
+      height: 42px;
+      font-size: 14px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.15s;
+      color-scheme: dark;
+    }
+    .edit-input::placeholder { color: var(--text-secondary); }
+    .edit-input:focus,
+    .edit-input:hover { border-color: var(--accent); }
+
+    .edit-input.nick-input { max-width: 170px; }
+    .edit-input.time-input { max-width: 150px; display: block; margin: 0 auto; }
+
+    .edit-dropdown-wrapper {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      max-width: 220px;
+      text-align: left;
+    }
+
+    .edit-dropdown-trigger {
+      width: 100%;
+      height: 42px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 1rem;
+      font-size: 14px;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.15s;
+      user-select: none;
+    }
+
+    .edit-dropdown-trigger:hover,
+    .edit-dropdown-trigger.open { border-color: var(--accent); }
+
+    .edit-dropdown-trigger span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .edit-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 100%;
+      width: max-content;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 0;
+      z-index: 200;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+      display: none;
+      flex-direction: column;
+    }
+
+    .edit-dropdown-menu.open { display: flex; }
+
+    .edit-dropdown-item {
+      padding: 6px 1rem;
+      font-size: 14px;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .edit-dropdown-item:hover {
+      background: rgba(234,165,6,0.1);
+      color: var(--accent);
+    }
+
+    .edit-actions { display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+    .btn-save {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-family: var(--font-ubuntu);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-save:hover { background: var(--accent-hover); }
+
+    .btn-cancel {
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .btn-cancel:hover { color: #fff; background: rgba(255,255,255,0.05); }
+
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1e2124;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      pointer-events: all;
+      animation: slideIn 0.3s ease;
+      min-width: 220px;
+      max-width: 320px;
+    }
+
+    .toast.success .toast-dot { background: #22c55e; }
+    .toast.error .toast-dot { background: #ef4444; }
+    .toast.info .toast-dot { background: #3b82f6; }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(40px); }
+    }
+
+    .toast.hiding { animation: fadeOut 0.3s ease forwards; }
+
+    /* fix mobile */
+    @media (max-width: 900px) {
+      .table-wrapper { overflow-x: auto; }
+      table { min-width: 800px; }
+    }
+  </style>
+</head>
+<body>
+
+<main>
+  <div class="container">
+
+    <div class="section-card header">
+      <div class="header-bar"></div>
+      <div>
+        <h1 class="header-title">Controle de Gratificações</h1>
+        <p class="header-subtitle">Gerencie horários e registro de gratificações dos militares de forma fácil, rápida e prática.</p>
+      </div>
+    </div>
+
+    <div class="section-card form-section">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="nickInput">Nick do Militar:</label>
+          <input type="text" id="nickInput" placeholder="Ex. mitojmcam"/>
+        </div>
+        <div class="form-group">
+          <label>Função:</label>
+          <div class="dropdown-wrapper" id="funcaoDropdownWrapper">
+            <div class="dropdown-trigger" id="funcaoTrigger">
+              <span id="funcaoLabel">Operador</span>
+              <svg class="chevron" id="funcaoChevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8e929a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <div class="dropdown-menu" id="funcaoMenu"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="horarioInput">Horário de Entrada:</label>
+          <input type="time" id="horarioInput" step="1"/>
+        </div>
+        <div class="form-group" style="padding-bottom:2px;">
+          <label style="visibility:hidden; margin-bottom:10px;">Ação</label>
+          <button class="btn-primary" id="btnRegistrar">REGISTRAR</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card table-section">
+      <div class="table-wrapper" id="tableWrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Nick</th>
+              <th class="center">Função</th>
+              <th class="center">Entrada</th>
+              <th class="center">Nova Liberação</th>
+              <th class="center">Tempo Restante</th>
+              <th class="center">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr class="empty-row"><td colspan="6">Nenhum militar registrado ainda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<div id="toast-container"></div>
+
+<script>
+(function() {
+  var militares = JSON.parse(localStorage.getItem('militares_data') || '[]').map(function(m) {
+    return {
+      id: m.id,
+      nick: m.nick,
+      funcao: m.funcao,
+      horarioEntrada: new Date(m.horarioEntrada),
+      proximaGratificacao: new Date(m.proximaGratificacao)
+    };
+  });
+
+  var editingId = null;
+  var currentFuncao = 'Operador';
+  var currentEditFuncao = '';
+  var notifiedIds = {};
+  var audioCtx = null;
+  var audioDesbloqueado = false;
+
+  var TEMPO_GRATIFICACAO = 20 * 60 * 1000;
+  var DIA_MS = 24 * 60 * 60 * 1000;
+
+  var funcoes = [
+    'Operador', 'Sentinela', 'Auxiliar de Cabo da Guarda',
+    'Cabo da Guarda', 'Auxiliar de Oficial da Guarda',
+    'Recepcionista', 'Auxiliar de Operadores'
+  ];
+
+  var els = {
+    nickInput: document.getElementById('nickInput'),
+    horarioInput: document.getElementById('horarioInput'),
+    btnRegistrar: document.getElementById('btnRegistrar'),
+    funcaoTrigger: document.getElementById('funcaoTrigger'),
+    funcaoLabel: document.getElementById('funcaoLabel'),
+    funcaoMenu: document.getElementById('funcaoMenu'),
+    funcaoChevron: document.getElementById('funcaoChevron'),
+    funcaoWrapper: document.getElementById('funcaoDropdownWrapper'),
+    tableBody: document.getElementById('tableBody'),
+    toastContainer: document.getElementById('toast-container')
+  };
+
+  // web worker pra manter o timer rodando em aba inativa
+  var workerBlob = new Blob([
+    'setInterval(function() { postMessage("tick"); }, 1000);'
+  ], { type: 'application/javascript' });
+  var workerUrl = URL.createObjectURL(workerBlob);
+  var worker = new Worker(workerUrl);
+
+  worker.onmessage = function() {
+    checarNotificacoes();
+    atualizarTimers();
+  };
+
+  // pedir permissão de notificação quando o usuario interagir
+  function pedirPermissaoNotificacao() {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+  }
+
+  // desbloquear audio na primeira interação
+  function desbloquearAudio() {
+    if (audioDesbloqueado) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      gain.gain.value = 0;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.01);
+
+      audioDesbloqueado = true;
+    } catch(e) {}
+  }
+
+  document.addEventListener('click', function() {
+    desbloquearAudio();
+    pedirPermissaoNotificacao();
+  });
+  document.addEventListener('keydown', function() {
+    desbloquearAudio();
+    pedirPermissaoNotificacao();
+  });
+
+  // popular dropdown de funções
+  funcoes.forEach(function(f) {
+    var item = document.createElement('div');
+    item.className = 'dropdown-item';
+    item.textContent = f;
+    item.addEventListener('click', function() { selecionarFuncao(f); });
+    els.funcaoMenu.appendChild(item);
+  });
+
+  function salvarDados() {
+    var data = militares.map(function(m) {
+      return {
+        id: m.id,
+        nick: m.nick,
+        funcao: m.funcao,
+        horarioEntrada: m.horarioEntrada.getTime(),
+        proximaGratificacao: m.proximaGratificacao.getTime()
+      };
+    });
+    localStorage.setItem('militares_data', JSON.stringify(data));
+  }
+
+  var formDropdownAberto = false;
+
+  function toggleFormDropdown() {
+    formDropdownAberto = !formDropdownAberto;
+    els.funcaoMenu.classList.toggle('open', formDropdownAberto);
+    els.funcaoTrigger.classList.toggle('open', formDropdownAberto);
+    els.funcaoChevron.classList.toggle('rotated', formDropdownAberto);
+  }
+
+  function selecionarFuncao(valor) {
+    currentFuncao = valor;
+    formDropdownAberto = false;
+    els.funcaoLabel.textContent = valor;
+    els.funcaoMenu.classList.remove('open');
+    els.funcaoTrigger.classList.remove('open');
+    els.funcaoChevron.classList.remove('rotated');
+  }
+
+  els.funcaoTrigger.addEventListener('click', toggleFormDropdown);
+
+  var editDropdownAberto = false;
+
+  function toggleEditDropdown() {
+    editDropdownAberto = !editDropdownAberto;
+    var menu = document.getElementById('editFuncaoMenu');
+    var chevron = document.getElementById('editFuncaoChevron');
+    var trigger = document.getElementById('editFuncaoTrigger');
+    if (menu) menu.classList.toggle('open', editDropdownAberto);
+    if (chevron) chevron.classList.toggle('rotated', editDropdownAberto);
+    if (trigger) trigger.classList.toggle('open', editDropdownAberto);
+  }
+
+  function selecionarEditFuncao(valor) {
+    currentEditFuncao = valor;
+    editDropdownAberto = false;
+    var label = document.getElementById('editFuncaoLabel');
+    var menu = document.getElementById('editFuncaoMenu');
+    var chevron = document.getElementById('editFuncaoChevron');
+    var trigger = document.getElementById('editFuncaoTrigger');
+    if (label) label.textContent = valor;
+    if (menu) menu.classList.remove('open');
+    if (chevron) chevron.classList.remove('rotated');
+    if (trigger) trigger.classList.remove('open');
+  }
+
+  document.addEventListener('mousedown', function(e) {
+    if (!els.funcaoWrapper.contains(e.target)) {
+      formDropdownAberto = false;
+      els.funcaoMenu.classList.remove('open');
+      els.funcaoTrigger.classList.remove('open');
+      els.funcaoChevron.classList.remove('rotated');
+    }
+
+    var editWrapper = document.getElementById('editFuncaoWrapper');
+    if (editWrapper && !editWrapper.contains(e.target)) {
+      editDropdownAberto = false;
+      var m = document.getElementById('editFuncaoMenu');
+      var c = document.getElementById('editFuncaoChevron');
+      var t = document.getElementById('editFuncaoTrigger');
+      if (m) m.classList.remove('open');
+      if (c) c.classList.remove('rotated');
+      if (t) t.classList.remove('open');
+    }
+  });
+
+  function toast(msg, tipo) {
+    tipo = tipo || 'info';
+    var el = document.createElement('div');
+    el.className = 'toast ' + tipo;
+    el.innerHTML = '<div class="toast-dot"></div><span>' + escHtml(msg) + '</span>';
+    els.toastContainer.appendChild(el);
+    setTimeout(function() {
+      el.classList.add('hiding');
+      setTimeout(function() { el.remove(); }, 320);
+    }, 3500);
+  }
+
+  // som com 3 notas ascendentes
+  function tocarSom() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      var ctx = audioCtx;
+      var t = ctx.currentTime;
+
+      var osc1 = ctx.createOscillator();
+      var gain1 = ctx.createGain();
+      osc1.type = 'sine';
+      osc1.frequency.value = 587.33;
+      gain1.gain.setValueAtTime(0, t);
+      gain1.gain.linearRampToValueAtTime(0.25, t + 0.03);
+      gain1.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+      osc1.connect(gain1);
+      gain1.connect(ctx.destination);
+      osc1.start(t);
+      osc1.stop(t + 0.35);
+
+      var osc2 = ctx.createOscillator();
+      var gain2 = ctx.createGain();
+      osc2.type = 'sine';
+      osc2.frequency.value = 783.99;
+      gain2.gain.setValueAtTime(0, t + 0.15);
+      gain2.gain.linearRampToValueAtTime(0.25, t + 0.18);
+      gain2.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+      osc2.connect(gain2);
+      gain2.connect(ctx.destination);
+      osc2.start(t + 0.15);
+      osc2.stop(t + 0.55);
+
+      var osc3 = ctx.createOscillator();
+      var gain3 = ctx.createGain();
+      osc3.type = 'sine';
+      osc3.frequency.value = 987.77;
+      gain3.gain.setValueAtTime(0, t + 0.3);
+      gain3.gain.linearRampToValueAtTime(0.3, t + 0.33);
+      gain3.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
+      osc3.connect(gain3);
+      gain3.connect(ctx.destination);
+      osc3.start(t + 0.3);
+      osc3.stop(t + 0.8);
+    } catch(e) {}
+  }
+
+  // notificação do sistema (funciona em aba inativa)
+  function enviarNotificacao(nick) {
+    if (!('Notification' in window)) return;
+    if (Notification.permission !== 'granted') return;
+
+    var notif = new Notification('Gratificação Liberada!', {
+      body: nick + ' está pronto para ser gratificado.',
+      icon: 'https://www.habbo.com.br/habbo-imaging/avatarimage?user=' + encodeURIComponent(nick) + '&action=std&direction=2&head_direction=2&gesture=sml&size=m&headonly=1',
+      silent: false,
+      requireInteraction: false
+    });
+
+    // ao clicar na notificação, foca na aba
+    notif.onclick = function() {
+      window.focus();
+      notif.close();
+    };
+
+    // fecha sozinha depois de 5s
+    setTimeout(function() { notif.close(); }, 5000);
+  }
+
+  function escHtml(str) {
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(str));
+    return div.innerHTML;
+  }
+
+  function gerarId() {
+    return Math.random().toString(36).slice(2) + Date.now().toString(36);
+  }
+
+  function formatarHora(date) {
+    var h = String(date.getHours()).padStart(2, '0');
+    var m = String(date.getMinutes()).padStart(2, '0');
+    var s = String(date.getSeconds()).padStart(2, '0');
+    return h + ':' + m + ':' + s;
+  }
+
+  function timeParaDate(timeStr) {
+    var partes = timeStr.split(':');
+    var h = parseInt(partes[0]) || 0;
+    var m = parseInt(partes[1]) || 0;
+    var s = parseInt(partes[2]) || 0;
+    var agora = new Date();
+    var d = new Date(agora);
+    d.setHours(h, m, s, 0);
+    if (d.getTime() > agora.getTime()) {
+      d.setTime(d.getTime() - DIA_MS);
+    }
+    return d;
+  }
+
+  function dateParaTimeInput(date) {
+    return formatarHora(date);
+  }
+
+  function calcularContagem(proxima) {
+    var diff = proxima.getTime() - Date.now();
+    if (diff <= 0) return { texto: '00:00', acabou: true };
+    var totalSeg = Math.ceil(diff / 1000);
+    var min = Math.floor(totalSeg / 60);
+    var seg = totalSeg % 60;
+    return {
+      texto: String(min).padStart(2, '0') + ':' + String(seg).padStart(2, '0'),
+      acabou: false
+    };
+  }
+
+  function buscarMilitar(id) {
+    for (var i = 0; i < militares.length; i++) {
+      if (militares[i].id === id) return militares[i];
+    }
+    return null;
+  }
+
+  // checa timers e dispara som + notificação do sistema
+  function checarNotificacoes() {
+    var tocar = false;
+    var nicksParaNotificar = [];
+
+    for (var i = 0; i < militares.length; i++) {
+      var m = militares[i];
+      var diff = m.proximaGratificacao.getTime() - Date.now();
+      if (diff <= 0 && !notifiedIds[m.id]) {
+        notifiedIds[m.id] = true;
+        nicksParaNotificar.push(m.nick);
+        if (diff > -2000) tocar = true;
+      }
+    }
+
+    if (tocar) {
+      tocarSom();
+      // manda notificação do sistema pra cada militar
+      for (var j = 0; j < nicksParaNotificar.length; j++) {
+        enviarNotificacao(nicksParaNotificar[j]);
+      }
+    }
+  }
+
+  function registrar() {
+    var nick = els.nickInput.value.trim();
+    var horario = els.horarioInput.value;
+
+    if (!nick || !horario) {
+      toast('Preencha todos os campos!', 'error');
+      return;
+    }
+
+    var entrada = timeParaDate(horario);
+    var proxima = new Date(entrada.getTime() + TEMPO_GRATIFICACAO);
+
+    militares.push({
+      id: gerarId(),
+      nick: nick,
+      funcao: currentFuncao,
+      horarioEntrada: entrada,
+      proximaGratificacao: proxima
+    });
+
+    salvarDados();
+    toast('Militar registrado!', 'success');
+
+    els.nickInput.value = '';
+    els.horarioInput.value = '';
+    selecionarFuncao('Operador');
+    renderizar();
+  }
+
+  els.btnRegistrar.addEventListener('click', registrar);
+
+  function excluir(id) {
+    var m = buscarMilitar(id);
+    if (!m) return;
+
+    militares = militares.filter(function(x) { return x.id !== id; });
+    delete notifiedIds[id];
+    if (editingId === id) editingId = null;
+
+    salvarDados();
+    toast('Militar ' + m.nick + ' removido.', 'info');
+    renderizar();
+  }
+
+  function iniciarEdicao(id) {
+    if (editingId) return;
+    var m = buscarMilitar(id);
+    if (!m) return;
+
+    editingId = id;
+    currentEditFuncao = m.funcao;
+    editDropdownAberto = false;
+    renderizar();
+
+    var nickEl = document.getElementById('editNickInput');
+    var timeEl = document.getElementById('editHorarioInput');
+    if (nickEl) { nickEl.value = m.nick; nickEl.focus(); }
+    if (timeEl) timeEl.value = dateParaTimeInput(m.horarioEntrada);
+  }
+
+  function cancelarEdicao() {
+    editingId = null;
+    editDropdownAberto = false;
+    currentEditFuncao = '';
+    renderizar();
+  }
+
+  function salvarEdicao() {
+    if (!editingId) return;
+
+    var nickEl = document.getElementById('editNickInput');
+    var timeEl = document.getElementById('editHorarioInput');
+    if (!nickEl || !timeEl) return;
+
+    var nick = nickEl.value.trim();
+    var horario = timeEl.value;
+
+    if (!nick || !currentEditFuncao || !horario) {
+      toast('Preencha todos os campos!', 'error');
+      return;
+    }
+
+    var entrada = timeParaDate(horario);
+    var proxima = new Date(entrada.getTime() + TEMPO_GRATIFICACAO);
+    var id = editingId;
+
+    for (var i = 0; i < militares.length; i++) {
+      if (militares[i].id === id) {
+        militares[i].nick = nick;
+        militares[i].funcao = currentEditFuncao;
+        militares[i].horarioEntrada = entrada;
+        militares[i].proximaGratificacao = proxima;
+        break;
+      }
+    }
+
+    delete notifiedIds[id];
+    salvarDados();
+    toast('Militar atualizado!', 'success');
+
+    editingId = null;
+    editDropdownAberto = false;
+    currentEditFuncao = '';
+    renderizar();
+  }
+
+  function gratificar(id) {
+    var m = buscarMilitar(id);
+    if (!m) return;
+
+    var agora = Date.now();
+    m.horarioEntrada = new Date(agora);
+    m.proximaGratificacao = new Date(agora + TEMPO_GRATIFICACAO);
+    delete notifiedIds[id];
+
+    salvarDados();
+    toast(m.nick + ' gratificado!', 'success');
+    renderizar();
+  }
+
+  function atualizarTimers() {
+    for (var i = 0; i < militares.length; i++) {
+      var m = militares[i];
+      if (editingId === m.id) continue;
+
+      var badge = document.getElementById('timer-' + m.id);
+      var btn = document.getElementById('grat-' + m.id);
+      if (!badge || !btn) continue;
+
+      var info = calcularContagem(m.proximaGratificacao);
+      badge.textContent = info.texto;
+
+      if (info.acabou) {
+        btn.className = 'btn-gratificar active';
+        btn.disabled = false;
+      } else {
+        btn.className = 'btn-gratificar disabled';
+        btn.disabled = true;
+      }
+    }
+  }
+
+  function renderizar() {
+    var tbody = els.tableBody;
+
+    if (militares.length === 0) {
+      tbody.innerHTML = '<tr class="empty-row"><td colspan="6">Nenhum militar registrado ainda.</td></tr>';
+      return;
+    }
+
+    var html = '';
+
+    for (var i = 0; i < militares.length; i++) {
+      var m = militares[i];
+
+      if (editingId === m.id) {
+        var opcoesHtml = '';
+        for (var j = 0; j < funcoes.length; j++) {
+          opcoesHtml += '<div class="edit-dropdown-item" data-funcao="' + escHtml(funcoes[j]) + '">' + escHtml(funcoes[j]) + '</div>';
+        }
+
+        html += '<tr class="editing-row">'
+          + '<td><input id="editNickInput" class="edit-input nick-input" placeholder="Nick do Militar" value="' + escHtml(m.nick) + '"/></td>'
+          + '<td class="center">'
+          +   '<div class="edit-dropdown-wrapper" id="editFuncaoWrapper">'
+          +     '<div class="edit-dropdown-trigger" id="editFuncaoTrigger">'
+          +       '<span id="editFuncaoLabel">' + escHtml(currentEditFuncao) + '</span>'
+          +       '<svg id="editFuncaoChevron" class="chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8e929a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
+          +     '</div>'
+          +     '<div class="edit-dropdown-menu" id="editFuncaoMenu">' + opcoesHtml + '</div>'
+          +   '</div>'
+          + '</td>'
+          + '<td class="center"><input id="editHorarioInput" type="time" step="1" class="edit-input time-input" value="' + dateParaTimeInput(m.horarioEntrada) + '"/></td>'
+          + '<td class="center muted-text">—</td>'
+          + '<td class="center muted-text">—</td>'
+          + '<td class="center">'
+          +   '<div class="edit-actions">'
+          +     '<button class="btn-save" id="btnSalvarEdicao">Salvar</button>'
+          +     '<button class="btn-cancel" id="btnCancelarEdicao" title="Cancelar">'
+          +       '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
+          +     '</button>'
+          +   '</div>'
+          + '</td>'
+          + '</tr>';
+        continue;
+      }
+
+      var info = calcularContagem(m.proximaGratificacao);
+      var avatarUrl = 'https://www.habbo.com.br/habbo-imaging/avatarimage?user=' + encodeURIComponent(m.nick) + '&action=std&direction=2&head_direction=2&gesture=sml&size=m&headonly=1';
+      var btnClass = info.acabou ? 'active' : 'disabled';
+      var btnDisabled = info.acabou ? '' : ' disabled';
+
+      html += '<tr>'
+        + '<td>'
+        +   '<div class="avatar-cell">'
+        +     '<div class="avatar"><img src="' + avatarUrl + '" alt="' + escHtml(m.nick) + '" width="36" height="36" onerror="this.style.display=\'none\'"/></div>'
+        +     '<span class="nick-text">' + escHtml(m.nick) + '</span>'
+        +   '</div>'
+        + '</td>'
+        + '<td class="center muted-text">' + escHtml(m.funcao) + '</td>'
+        + '<td class="center muted-text">' + formatarHora(m.horarioEntrada) + '</td>'
+        + '<td class="center muted-text">' + formatarHora(m.proximaGratificacao) + '</td>'
+        + '<td class="center"><span id="timer-' + m.id + '" class="timer-badge">' + info.texto + '</span></td>'
+        + '<td class="center">'
+        +   '<div class="actions-cell">'
+        +     '<button id="grat-' + m.id + '" class="btn-gratificar ' + btnClass + '" data-action="gratificar" data-id="' + m.id + '"' + btnDisabled + '>Gratificar</button>'
+        +     '<div class="icon-btn-group">'
+        +       '<button class="icon-btn edit" data-action="editar" data-id="' + m.id + '" title="Editar militar">'
+        +         '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>'
+        +       '</button>'
+        +       '<button class="icon-btn delete" data-action="excluir" data-id="' + m.id + '" title="Excluir militar">'
+        +         '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>'
+        +       '</button>'
+        +     '</div>'
+        +   '</div>'
+        + '</td>'
+        + '</tr>';
+    }
+
+    tbody.innerHTML = html;
+    vincularEventosTabela();
+  }
+
+  function vincularEventosTabela() {
+    var botoes = els.tableBody.querySelectorAll('[data-action]');
+    for (var i = 0; i < botoes.length; i++) {
+      (function(btn) {
+        var acao = btn.getAttribute('data-action');
+        var id = btn.getAttribute('data-id');
+        btn.addEventListener('click', function() {
+          if (acao === 'gratificar') gratificar(id);
+          else if (acao === 'editar') iniciarEdicao(id);
+          else if (acao === 'excluir') excluir(id);
+        });
+      })(botoes[i]);
+    }
+
+    var btnSalvar = document.getElementById('btnSalvarEdicao');
+    var btnCancelar = document.getElementById('btnCancelarEdicao');
+    if (btnSalvar) btnSalvar.addEventListener('click', salvarEdicao);
+    if (btnCancelar) btnCancelar.addEventListener('click', cancelarEdicao);
+
+    var editTrigger = document.getElementById('editFuncaoTrigger');
+    if (editTrigger) editTrigger.addEventListener('click', toggleEditDropdown);
+
+    var editItems = document.querySelectorAll('.edit-dropdown-item');
+    for (var j = 0; j < editItems.length; j++) {
+      (function(item) {
+        item.addEventListener('click', function() {
+          selecionarEditFuncao(item.getAttribute('data-funcao'));
+        });
+      })(editItems[j]);
+    }
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+      if (editingId) salvarEdicao();
+      else registrar();
+    }
+    if (e.key === 'Escape' && editingId) {
+      cancelarEdicao();
+    }
+  });
+
+  renderizar();
+})();
+</script>
+</body>
+</html>
